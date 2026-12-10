@@ -1,0 +1,57 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: theme("colors.paper");
+    color: theme("colors.ink");
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: theme("fontFamily.display");
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  a { color: inherit; }
+  :focus-visible {
+    outline: 2px solid theme("colors.cobalt.DEFAULT");
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  ::selection { background: theme("colors.lemon.DEFAULT"); color: theme("colors.ink"); }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+@layer components {
+  .panel { @apply bg-surface border border-line rounded; }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-wash disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply border-cobalt bg-cobalt text-white hover:bg-cobalt-dark; }
+  .btn-danger { @apply text-rose hover:bg-rose/10; }
+  .btn-quiet { @apply border-transparent bg-transparent hover:bg-wash; }
+  .input {
+    @apply w-full rounded border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-faint;
+  }
+  .label { @apply text-sm font-medium text-ink; }
+  .muted { @apply text-muted; }
+  .section-title { @apply font-display text-xl font-semibold; }
+  .skeleton { @apply animate-pulse rounded bg-wash; }
+}
+
+@keyframes game-pop { 0% { transform: scale(0.98); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
+@keyframes game-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.game-pop { animation: game-pop 0.25s ease-out; }
+.game-shake { animation: game-shake 0.25s ease-out; }

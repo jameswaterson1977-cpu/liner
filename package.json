@@ -1,0 +1,37 @@
+{
+  "name": "liner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Liner: a Last.fm statistics site where every number is calculated from your individual scrobbles.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx scripts/test-calc.ts && npm run test:charts && npm run test:explore && npm run test:games",
+    "test:explore": "TZ=Europe/Dublin tsx scripts/test-explore.ts",
+    "test:games": "TZ=Europe/Dublin tsx scripts/test-games.ts",
+    "test:charts": "TZ=Europe/Dublin tsx scripts/test-chart-db.ts && TZ=America/New_York tsx scripts/test-chart-db.ts",
+    "mock-lastfm": "node scripts/mock-lastfm-server.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "idb": "^8.0.0",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.4.20",
+    "fake-indexeddb": "^6.2.9",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
